@@ -1,0 +1,36 @@
+<div class="chat-wrapper">
+  <div class="chat-header">Chat with Bob</div>
+
+  <div
+    class="chat-container"
+    #chatScroll
+    ngx-auto-scroll
+    observe-attributes
+    infiniteScroll
+    [infiniteScrollDistance]="3"
+    [infiniteScrollThrottle]="100"
+    [scrollWindow]="false"
+    (scrolledUp)="onScrollUp()"
+  >
+    <div
+      class="chat-message"
+      *ngFor="let msg of messages"
+      [id]="msg.messageID + '_msg'"
+    >
+      <div [class.self]="msg.sender === 'Alice'" class="message-bubble">
+        <div class="message-text">{{ msg.message }}</div>
+        <div class="message-sender">{{ msg.sender }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input
+      type="text"
+      [(ngModel)]="newMessage"
+      placeholder="Type a message"
+      (keyup.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>

@@ -1,0 +1,164 @@
+<div class="container mt-3">
+  <h2>Payphi Initiate Sale Test</h2>
+  <div class="row">
+    <div class="col-sm-8">
+      <form id="paymentForm">
+        <div class="row">
+          <div class="col-sm-4">
+            <label for="merchantId">merchantId:</label>
+            <input
+              type="text"
+              id="merchantId"
+              [(ngModel)]="merchantId"
+              name="merchantId"
+              placeholder="merchantId"
+              required
+            />
+          </div>
+          <div class="col-sm-4">
+            <label for="merchantTxnNo">merchantTxnNo:</label>
+            <input
+              type="text"
+              id="merchantTxnNo"
+              [(ngModel)]="merchantTxnNo"
+              name="merchantTxnNo"
+              placeholder="Name"
+              required
+            />
+          </div>
+          <div class="col-sm-4">
+            <label for="paymentAmount">amount:</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              [(ngModel)]="amount"
+              placeholder="amount"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            <label for="currencyCode">payType:</label>
+            <input
+              type="text"
+              id="payType"
+              name="payType"
+              [(ngModel)]="payType"
+              placeholder="payType"
+              required
+            />
+          </div>
+          <div class="col-sm-4">
+            <label for="customerEmailID">customerEmailID:</label>
+            <input
+              type="text"
+              id="customerEmailID"
+              name="customerEmailID"
+              [(ngModel)]="customerEmailID"
+              placeholder="customerEmailID"
+              required
+            />
+          </div>
+          <div class="col-sm-4">
+            <label for="currencyCode">currencyCode:</label>
+            <input
+              type="text"
+              id="currencyCode"
+              name="currencyCode"
+              [(ngModel)]="currencyCode"
+              placeholder="currencyCode"
+              required
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            <label for="customerMobileNo">customerMobileNo:</label>
+            <input
+              type="tel"
+              id="customerMobileNo"
+              name="customerMobileNo"
+              [(ngModel)]="customerMobileNo"
+              placeholder="customerMobileNo"
+              pattern="[0-9]{10}"
+              required
+            />
+          </div>
+          <div class="col-sm-4">
+            <label for="transactionType">transactionType:</label>
+            <input
+              type="text"
+              id="transactionType"
+              name="transactionType"
+              [(ngModel)]="transactionType"
+              placeholder="transactionType"
+              required
+            />
+          </div>
+          <div class="col-sm-4">
+            <label for="txnDate">txnDate:</label>
+            <input
+              type="text"
+              id="txnDate"
+              name="txnDate"
+              [(ngModel)]="txnDate"
+              placeholder="txnDate"
+              disabled=""
+              required
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <label for="returnURL">returnURL:</label>
+            <input
+              type="text"
+              id="returnURL"
+              name="returnURL"
+              [(ngModel)]="returnURL"
+              placeholder="returnURL"
+              required
+            />
+          </div>
+        </div>
+        <button type="submit" (click)="submit()">Submit Payment</button>
+      </form>
+    </div>
+    <div class="col-sm-4">
+      <pre
+        style="
+          background-color: #2d2d2d; /* dark theme */
+          color: #f8f8f2; /* light text */
+          padding: 12px;
+          border-radius: 8px;
+          font-family: 'Courier New', Courier, monospace;
+          font-size: 14px;
+          white-space: pre-wrap; /* preserve formatting but wrap long lines */
+          overflow-x: auto;
+        "
+        >{{ formattedJson | json }}</pre
+      >
+    </div>
+  </div>
+  <div>
+    <h4>SecureHash sample calculation:</h4>
+    <div>
+      <span style="font-weight: 600">hashKey :</span>
+      amountcurrencyCodecustomerEmailIDcustomerMobileNomerchantIdmerchantTxnNopayTypereturnURLtransactionTypetxnDate
+    </div>
+    <div>
+      <span style="font-weight: 600">hashText :</span>
+      {{ amount }}{{ currencyCode }}{{ customerEmailID }}{{ customerMobileNo
+      }}{{ merchantId }}{{ merchantTxnNo }}{{ payType }}{{ returnURL
+      }}{{ transactionType }}{{ txnDate }}
+    </div>
+    <div *ngIf="secureHash" style="color: rgb(177, 0, 0)">
+      <span style="font-weight: 600"> secureHash:</span>
+      {{ secureHash }}
+    </div>
+  </div>
+</div>

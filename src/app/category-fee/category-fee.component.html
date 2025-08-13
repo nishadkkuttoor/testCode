@@ -1,0 +1,122 @@
+<div class="container py-3">
+  <h5 class="text-center text-gradient mb-3">📘 Category Fee Manager</h5>
+
+  <div class="row g-3">
+    <div
+      class="col-12 col-md-4"
+      *ngFor="let category of otherFeeCategories; let i = index"
+    >
+      <div class="card shadow-sm colorful-card small-card">
+        <div
+          class="category-header border-bottom px-3 py-2 d-flex justify-content-between align-items-center"
+        >
+          <span
+            ><strong>Category #{{ i + 1 }}</strong></span
+          >
+          <div>
+            <button
+              class="btn btn-sm text-primary py-0 px-2"
+              *ngIf="category?.id != '' && !category?.edit"
+              (click)="editCategory(category)"
+            >
+              <i class="bi bi-pencil-fill small"></i>
+            </button>
+            <button
+              class="btn btn-sm text-danger py-0 px-2"
+              *ngIf="otherFeeCategories.length > 1"
+              (click)="removeCategory(i)"
+            >
+              <i class="bi bi-trash-fill small"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body px-3 pt-2 pb-1">
+          <div class="row mb-2">
+            <div class="col-6">
+              <label class="form-label form-label-sm"
+                >Name<span class="mandatory-star">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                [(ngModel)]="category.category"
+                [disabled]="category?.id != '' && !category?.edit"
+              />
+            </div>
+            <div class="col-6">
+              <label class="form-label form-label-sm"
+                >Payment Mode<span class="mandatory-star">*</span></label
+              >
+              <select
+                class="form-select form-select-sm"
+                [(ngModel)]="category.paymentType"
+                [disabled]="category?.id != '' && !category?.edit"
+              >
+                <option value="0">Monthly</option>
+                <option value="1">One Time</option>
+                <option value="4">Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row mb-2">
+            <div class="col-6" *ngIf="category.paymentType != 1">
+              <label class="form-label form-label-sm">No of months</label>
+              <input
+                type="number"
+                class="form-control form-control-sm"
+                [(ngModel)]="category.feeCollectionInterval"
+                [disabled]="
+                  category.paymentType != 4 ||
+                  (category?.id != '' && !category?.edit)
+                "
+                [min]="1"
+                (ngModelChange)="
+                  category.feeCollectionInterval = clampMonths(
+                    category.feeCollectionInterval
+                  )
+                "
+              />
+            </div>
+            <div class="col-6">
+              <label class="form-label form-label-sm"
+                >Fee <span class="mandatory-star">*</span></label
+              >
+              <input
+                type="number"
+                class="form-control form-control-sm"
+                [(ngModel)]="category.fee"
+                [min]="0"
+                [disabled]="category?.id != '' && !category?.edit"
+                (ngModelChange)="category.fee = clampFee(category.fee)"
+              />
+            </div>
+          </div>
+
+          <div class="form-check mt-2">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [(ngModel)]="category.addToAll"
+              [id]="'applyToAll' + i"
+              [disabled]="category?.id != '' && !category?.edit"
+            />
+            <label class="form-check-label small" [for]="'applyToAll' + i">
+              Add this category to all the students
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <button
+      class="btn btn-sm btn-primary rounded-pill px-3"
+      (click)="addCategory()"
+    >
+      <i class="bi bi-plus-circle me-1"></i> Add More
+    </button>
+  </div>
+</div>

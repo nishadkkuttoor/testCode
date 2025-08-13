@@ -1,0 +1,58 @@
+<div class="container mt-5">
+  <div class="card shadow p-4 rounded-4" style="max-width: 700px; margin: auto">
+    <h3 class="mb-4 text-center">Add Team Member</h3>
+
+    <!-- Static User Info -->
+    <div class="d-flex align-items-center mb-4">
+      <img
+        style="background-color: gray"
+        [src]="user.profileImage"
+        alt="Profile"
+        class="rounded-circle me-3"
+        width="60"
+        height="60"
+      />
+      <div>
+        <h5 class="mb-0">{{ user.name }}</h5>
+        <small class="text-muted">{{ user.email }}</small>
+      </div>
+    </div>
+
+    <!-- Select Role -->
+    <div class="mb-3">
+      <label class="form-label fw-bold">Role</label>
+      <select
+        class="form-select"
+        [(ngModel)]="selectedRole"
+        (change)="onRoleChange()"
+      >
+        <option value="" disabled selected>Select role</option>
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+    </div>
+
+    <!-- Privileges -->
+    <div *ngIf="availablePrivileges.length" class="mb-3">
+      <label class="form-label fw-bold">Privileges</label>
+      <div class="row">
+        <div class="col-md-4" *ngFor="let privilege of availablePrivileges">
+          <div class="form-check mb-2">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              [value]="privilege"
+              (change)="togglePrivilege(privilege, $event)"
+              [checked]="selectedPrivileges.includes(privilege)"
+            />
+            <label class="form-check-label">{{ privilege }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn btn-success w-100 mt-3" (click)="submit()">
+      Add Team Member
+    </button>
+  </div>
+</div>

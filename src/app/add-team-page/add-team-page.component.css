@@ -1,0 +1,32 @@
+.card {
+  max-width: 600px;
+  margin: auto;
+  background: #ffffff;
+  border: 1px solid #ddd;
+}
+
+h3 {
+  color: #343a40;
+}
+
+label {
+  color: #495057;
+}
+
+input::placeholder,
+select {
+  font-size: 0.95rem;
+}
+
+button {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.card h3 {
+  color: #343a40;
+}
+
+img.rounded-circle {
+  object-fit: cover;
+  border: 2px solid #dee2e6;
+}

@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="card p-4 shadow rounded-4">
+    <h4 class="text-center mb-3">{{ roleDisplayName }} Privileges</h4>
+
+    <div class="mb-3">
+      <label class="form-label">Select Role</label>
+      <select
+        class="form-select"
+        [(ngModel)]="selectedRole"
+        (change)="setRole(selectedRole)"
+      >
+        <option *ngFor="let role of roleKeys" [value]="role">{{ role }}</option>
+      </select>
+    </div>
+
+    <div
+      *ngFor="let section of privilegeSections"
+      class="mb-3 border rounded p-3"
+    >
+      <h6 class="text-primary">{{ section }}</h6>
+      <div class="row">
+        <div class="col-md-4" *ngFor="let privilege of privilegeMap[section]">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              [id]="privilege"
+              [checked]="selectedPrivileges.includes(privilege)"
+              (change)="togglePrivilege(privilege, $event)"
+            />
+            <label class="form-check-label" [for]="privilege">{{
+              privilege
+            }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-success mt-3 w-100" (click)="submit()">Save</button>
+  </div>
+</div>
